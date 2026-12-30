@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Тёма — портфолио</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="extra.css"><link rel="stylesheet" href="rpg.css"><meta name="theme-color" content="#fff9ed"><meta name="description" content="Портфолио Тёмы — Android, игры и электроника. Посмотри проекты или отправься в пиксельное путешествие с котом Буликом."></head>
+<body>
+<header id="siteHead"><button title="К выбору режима" class="brand" onclick="home()"><canvas id="logo" width="38" height="32"></canvas>Тёма</button><nav id="nav" aria-label="Разделы сайта" hidden>
+<a href="#projects">Проекты</a><a href="#about">Обо мне</a><a href="#studio">Мастерская</a><a href="#faq">Вопросы</a><button onclick="play()"><span data-icon="pad"></span> RPG</button></nav>
+<div class="tools">
+<button id="theme" aria-label="Сменить тему"></button>
+<a class="github" href="https://github.com/Lilux12" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.17c-3.22.7-3.9-1.36-3.9-1.36-.52-1.35-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.72 0-1.26.45-2.3 1.19-3.11-.12-.3-.52-1.48.11-3.07 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.07.74.81 1.19 1.85 1.19 3.11 0 4.45-2.71 5.43-5.29 5.71.42.36.79 1.06.79 2.14v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7"/></svg>GitHub</a></div></header>
+<main id="choose">
+<section class="welcome"><h1><i>✦</i>Выбери режим<i>✦</i></h1><p>Привет, я Тёма! Как хочешь посмотреть моё портфолио?</p></section>
+<div class="modes">
+<button class="mode web" onclick="portfolio()"><canvas width="240" height="128" id="day"></canvas><div class="desc"><div><strong>Обычный сайт</strong><span>Проекты, демо и мастерская</span></div><b></b></div></button>
+<button class="mode adventure" onclick="play()"><canvas width="240" height="128" id="night"></canvas><div class="desc"><div><strong>RPG-приключение</strong><span>Исследуй мир вместе с Буликом</span></div><b></b></div></button>
+</div>
+<div class="tips"><kbd>←</kbd><kbd>→</kbd> выбор <kbd>Enter</kbd> открыть</div>
+</main>
+<main id="folio" hidden>
+  <section class="hero" id="portfolio">
+    <div class="intro">
+      <h1>Привет, <br>я <span>Тёма!<svg viewBox="0 0 230 21"><path d="M4 16 Q120 -3 225 8" stroke="#ff8d48" fill="none" stroke-width="8" stroke-linecap="round"/></svg></span></h1>
+      <p>Пишу приложения для Android, делаю игры для браслетов и экспериментирую с электроникой.</p>
+      <div class="inline"><a class="cta" href="#projects">Мои проекты <span data-icon="down"></span></a><button class="quiet" onclick="play()"><span data-icon="pad"></span> Играть</button></div>
+    </div>
+    <div class="workspace">
+      <canvas id="portrait" width="300" height="222" role="img" aria-label="Булик в комнате Тёмы за ноутбуком"></canvas>
+      <button class="spot pat" aria-label="Погладить Булика" data-help="Погладить Булика"></button>
+      <button class="spot flower" aria-label="Полить цветок" data-help="Полить цветок"></button>
+      <button class="spot pc" aria-label="Открыть мастерскую" data-help="В мастерскую"></button>
+      <button class="spot mug" aria-label="Налить чай" data-help="Налить чай"></button>
+      <button class="spot window" aria-label="Сменить погоду" data-help="Сменить погоду"></button>
+      <output id="bubble" hidden></output>
+      <button id="hotspots" title="Показать активные предметы" aria-pressed="false"><span data-icon="pointer"></span> Что нажать?</button>
+    </div>
+  </section>
+  <section id="projects">
+    <div class="topline sorter"><h2>Мои проекты</h2><div class="switches" id="filters" role="group" aria-label="Фильтр проектов">
+    <button onclick="filterProjects(0)" aria-pressed="true">Все 4</button><button onclick="filterProjects(1)" aria-pressed="false">Релизы</button><button onclick="filterProjects(2)" aria-pressed="false">В разработке</button>
+    </div></div>
+    <div class="grid" id="cards"></div>
+  </section>
+  <section id="about">
+    <h2>Обо мне</h2>
+    <div class="grid bio">
+      <article class="bioStart">
+        <h3>Как всё началось</h3>
+        <p>Мой первый проект — хранилище для фотографий на своём сервере. Теперь больше всего горжусь «Дневником+». Когда пишу код, использую ИИ как помощника.</p>
+        <h4>Что использую</h4>
+        <div id="skills"></div>
+      </article>
+      <article class="computer">
+        <h3>Мой компьютер</h3>
+        <canvas id="setup" width="240" height="83" role="img" aria-label="Системный блок с подсветкой, клавиатура и монитор"></canvas>
+        <div id="components" class="switches"></div>
+        <output id="spec" aria-live="polite"></output>
+      </article>
+      <article class="milestones"><h3>Релизы и этапы</h3><div id="versions"></div></article>
+      <article class="pet"><img src="bulik.png" width="180" height="180" alt="Булик, тёмный кот с большими глазами" loading="lazy"><div><h3>Это Булик</h3><p>Мой маскот и главный герой игры. Поможешь ему зажечь маяки?</p><button class="cta" onclick="play()">В мир Булика <span data-icon="arrow"></span></button></div></article>
+    </div>
+    <div id="story"></div>
+  </section>
+  <section id="studio">
+    <h2>Пиксельная мастерская</h2>
+    <div class="workshop">
+      <div class="draft"><canvas width="336" height="336" id="editor" tabindex="0" aria-label="Рисунок 12 на 12. Стрелки перемещают курсор, пробел рисует, Delete стирает."></canvas></div>
+      <div class="paint">
+        <h3>Значок для Булика</h3>
+        <p>Дорисуй узор или начни с чистого листа. Твой значок появится на флаге у школы и в рюкзаке Булика.</p>
+        <div class="inline" id="templates"></div>
+        <div id="palette" class="inline"></div>
+        <div class="inline" id="editActions">
+          <button id="eraser" aria-label="Ластик" title="Ластик" data-icon="erase"></button>
+          <button id="undo" aria-label="Отменить" title="Отменить" data-icon="undo"></button>
+          <button id="redo" aria-label="Вернуть" title="Вернуть" data-icon="redo"></button>
+          <button id="clear" title="Очистить" data-icon="trash"></button>
+          <button id="download" title="Скачать PNG"><span data-icon="download"></span> PNG</button>
+        </div>
+        <div class="inline"><button class="cta" id="applyBadge">Взять в игру <span data-icon="arrow"></span></button><output id="savedBadge" aria-live="polite"></output></div>
+      </div>
+    </div>
+  </section>
+  <section id="faq"><h2>Ещё немного обо мне</h2>
+<details><summary>С какого проекта начать знакомство?</summary><p>Я бы начал с «Дневника+». В нём сошлись сразу несколько моих интересов — Android, дизайн и работа с данными. Попробуй выбрать день недели и отметить задание в макете.</p><button class="cta" onclick="showcase(0)">Открыть планер →</button></details>
+<details><summary>Что можно попробовать без установки?</summary><p>Прямо здесь можно разыграть шахматную задачу, сравнить графики сна и переключить экран LeafOS между двумя устройствами. Это небольшие интерактивные примеры. Код открытых приложений я выкладываю на GitHub.</p><a class="cta" href="https://github.com/Lilux12" rel="noopener" target="_blank">Мой GitHub ↗</a></details>
+<details><summary>Как связан котик с проектами?</summary><p>В игре Булик путешествует по четырём локациям. Каждая знакомит с отдельной идеей из портфолио. В школе нужно вернуть порядок в расписание, а в лесу пригодится умение ходить шахматным конём. Загляни и в другие комнаты — там есть подсказки и тайники.</p><button class="cta" onclick="play()">Начать приключение →</button></details></section>
+
+  <footer><button onclick="home()">← Выбор режима</button><button id="motion" aria-pressed="true">Анимации</button><a href="#portfolio">Наверх ↑</a></footer>
+</main>
+<dialog id="detail" aria-labelledby="caseTitle"></dialog>
+<section id="game" hidden aria-label="Игра. Булик и три маяка">
+  <div id="console">
+    <div class="hud">
+      <button onclick="home()" id="exitGame" title="К выбору режима" aria-label="К выбору режима"><span class="glyph" data-pix="back"></span></button>
+      <strong id="where"></strong>
+      <button id="log" title="Задания (J)" aria-label="Задания" onclick="journal()"><span class="glyph" data-pix="book"></span><span>Задания</span></button>
+      <button id="atlas" title="Карта (M)" onclick="atlas()"><span class="glyph" data-pix="map"></span><span>Карта</span></button>
+      <button id="bag" title="Рюкзак (B)" aria-label="Рюкзак" onclick="backpack()"><span class="glyph" data-pix="bag"></span><span>Рюкзак</span></button>
+      <button id="sound" title="Звук" aria-label="Звук"></button>
+      <button id="pause" title="Пауза" aria-label="Пауза"><span class="glyph" data-pix="pause"></span></button>
+    </div>
+    <div id="world">
+      <canvas width="480" height="270" id="map" aria-label="Мир Булика"></canvas>
+      <button id="context" hidden></button>
+      <div id="notification" role="status" hidden></div>
+      <div id="veil" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" hidden></section></div>
+    </div>
+    <div id="mission"><span id="beacons"></span><div id="objective" aria-live="polite"></div><button id="navigate"></button></div>
+    <div id="help"></div>
+    <div class="touch">
+      <button data-k="a" aria-label="Влево">←</button><button data-k="w" aria-label="Вверх">↑</button><button data-k="s" aria-label="Вниз">↓</button><button data-k="d" aria-label="Вправо">→</button><button data-k="e" aria-label="Действие">E</button>
+    </div>
+  </div>
+</section>
+<script src="art.js"></script><script src="main.js"></script>
+<script src="showcase.js"></script><script src="studio.js"></script>
+<script src="scenery.js"></script><script src="rooms.js"></script>
+<script src="adventure.js"></script><script src="battle.js"></script><script src="game.js"></script>
+<script>boot()</script>
+</body></html>

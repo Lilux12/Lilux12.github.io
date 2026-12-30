@@ -1,0 +1,45 @@
+dialog{background:var(--paper);color:var(--ink);border:0;border-radius:32px;box-shadow:0 12px 70px #100f2740}
+dialog::backdrop{background:#12102799;backdrop-filter:blur(7px)}
+dialog[open]{animation:pop .28s var(--spring)}
+body:has(dialog[open]){overflow:hidden}
+.case{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:26px;margin-top:22px}
+.lesson,.bars{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lesson{justify-content:space-between}
+#detail{width:min(94%,940px);max-height:90svh;padding:clamp(18px,3vw,40px);overscroll-behavior:contain}#detail button{float:none}#detail .x{background:var(--lilac);border-radius:50%;width:40px;height:40px}#detail h3{font-size:clamp(30px,4vw,47px)}#detail h4{font-size:19px;margin:12px 0 0}#detail p{margin:6px 0 14px}#detail .topline:last-child{margin-top:24px;border-top:1px solid var(--dot);padding-top:20px}.case{margin-top:0}.demo{border-radius:26px;padding:22px;background:#d2edff;color:#232333;--ink:#232333;--paper:white;min-width:0}.demo small{display:block;font-weight:800;margin:8px 0}.d1{background:#dfd6ff}.d2{background:#ffd4af}.d3{background:#b3f1cd}#sample{text-align:center;background:#ffffff75;border-radius:18px;padding:14px}#sample .switches{justify-content:center}.lesson{padding:12px 0;border-bottom:1px solid #14153d22;font-size:14px}#sample label{display:block;margin:10px 0;cursor:pointer}#sample label:has(:checked){text-decoration:line-through}#sample input{accent-color:#1b8572}.bars{align-items:flex-end;justify-content:center;flex-wrap:nowrap;height:170px}.bars button{font-size:13px;width:13%;background:#c4acee;border-radius:15px;animation:grow .45s both;transform-origin:bottom}@keyframes grow{from{scale:1 .1}}.board{display:grid;grid-template-columns:repeat(8,1fr);margin:0 auto 10px;max-width:285px}.board button{aspect-ratio:1;line-height:1;font-family:Arial;font-size:clamp(14px,2vw,22px);color:#07775c}.board button:disabled{color:#281c28;cursor:default;transform:none}.board button:hover:enabled{outline:2px solid #279382;z-index:1}.leafphone{margin:14px auto;padding:24px 0;height:186px;border:6px solid #192839;border-radius:18px;background:linear-gradient(150deg,#155748,#2b9057);color:white;animation:up .25s both}.leafphone div{margin-top:48px;color:#ffe488}
+
+#detail .dialogHead{position:sticky;top:-2px;z-index:3;isolation:isolate;padding:4px 0}
+#detail .dialogHead:before{content:'';position:absolute;inset:-44px -2px 0;background:var(--paper);z-index:-1}
+#detail .x{display:grid;place-items:center}
+#detail .cta{font-size:15px}
+#detail .leafphone{display:flex;flex-direction:column;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}
+#detail .leafphone div{margin-top:0;font-size:13px;font-weight:550}
+#detail .leafphone div.apps{font-size:19px}
+#detail .leafphone small{margin:0}
+#detail .leafnav{background:#ffffff99;padding:7px 12px;border-radius:24px}
+#detail .demo{color:#232333}
+#detail .demo .switches{gap:4px;margin-bottom:8px}
+#detail .demo .switches button{padding:9px 13px}
+#detail .bars button{max-width:45px}
+#detail progress{accent-color:#238168;width:100%;height:13px}
+#detail .board button{opacity:1}
+#detail .explain p{font-size:16px}
+#detail .topline:last-child{gap:5px}
+.workshop{display:grid;grid-template-columns:44fr 56fr;gap:6%;align-items:center;background:var(--lilac)}
+.draft{background:#fffaf6;padding:10px;border-radius:19px;box-shadow:0 4px var(--edge);border:2px solid var(--edge);margin:0 auto;width:min(100%,395px)}
+#editor{border-radius:8px;cursor:crosshair;touch-action:none}
+.paint .inline{gap:8px;margin:14px 0}
+#templates button,#editActions button{background:var(--paper);border-radius:15px;padding:11px;display:inline-flex;align-items:center;gap:6px;min-height:43px}
+#templates canvas{width:26px;height:26px}#editActions button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#editActions button:disabled,.paint button:disabled{opacity:.42}
+#palette{gap:7px;margin:18px 0}
+#palette button{width:35px;height:35px;border-radius:50%;box-shadow:inset 0 0 0 1px #23233318}
+#palette button[aria-pressed=true]{box-shadow:0 0 0 2px var(--lilac),0 0 0 4px var(--ink)}
+#savedBadge{font-size:13px;max-width:180px}
+@media(max-width:780px){
+ .case,.workshop{grid-template-columns:minmax(0,1fr);gap:16px}.demo{padding:12px}#sample{padding:10px}.bars{gap:4px}#detail .topline:last-child{font-size:14px}
+ #detail .demo .switches button{font-size:13px;padding:8px 11px}.workshop .draft{width:min(100%,302px)}.workshop .paint p{margin-bottom:8px}
+ #palette button{width:32px;height:32px}.paint .inline{gap:7px}#templates button,#editActions button{padding:9px}
+ #detail .leafphone{margin:6px auto}#detail .leafnav{padding:6px 12px}
+ #detail .demo{margin-top:12px}#detail .x{width:34px;height:34px}
+}
+

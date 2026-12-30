@@ -1,0 +1,126 @@
+@font-face{font-family:T;src:url(tiny5-latin.woff2)}@font-face{font-family:T;src:url(tiny5-cyrillic.woff2);unicode-range:U+0400-052F}
+body.playing{background:#121021;color:#fff4ce;overscroll-behavior:none}
+#game{--night:#201d36;--deep:#100f22;--gold:#ffdf88;--pale:#fff1c8;--green:#94ecc5;--purple:#595281;--light:#928bb9;display:grid;min-height:100svh;place-items:center;user-select:none;isolation:isolate;font:normal 20px/1.22 T,monospace;-webkit-user-select:none;background:radial-gradient(#493f7030 1.2px,transparent 1.5px) 0 0/14px 14px,radial-gradient(ellipse at center,#282746,#111023 87%)}
+#console{width:min(calc(100vw - 54px), calc((100svh - 166px)*1.77778),1540px);padding:10px 0;min-width:320px}
+#game button{font:inherit;line-height:1.13;color:var(--pale);letter-spacing:0;border-radius:0;padding:9px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;border:2px solid var(--light);background:#343052;box-shadow:inset 0 2px #ffffff18,inset 0 -3px #0003,0 3px var(--deep);transition:none;text-align:center;position:relative;cursor:pointer}
+#game button:hover:enabled,#game button:focus-visible{background:#554776;color:#fffcec;border-color:#ffedab;transform:none}
+#game button:active:enabled,#game button.held{box-shadow:inset 0 3px #19172980;transform:translateY(2px)}
+#game button:disabled{opacity:.55;cursor:default}
+#game button:focus-visible{outline:2px dashed #ffe279;outline-offset:3px}
+#game button:before,#game button:after{content:'';position:absolute;inset:-2px auto auto -2px;background:var(--deep);width:3px;height:3px}
+#game button:after{inset:auto -2px -2px auto}
+#game .pixel{display:inline-block;width:22px;height:18px;image-rendering:pixelated;flex:none}
+.glyph{display:inline-flex}
+.hud{display:flex;align-items:center;gap:9px;padding-bottom:13px;font-size:19px}
+#game .hud button{padding:7px 11px;height:40px}
+#game #exitGame,#game #pause,#game #sound{padding:6px 9px}
+#where{margin-inline:6px auto;letter-spacing:0;font:normal clamp(11px,1vw,15px)/1.5 P,T,monospace;color:#ffe4a3;text-shadow:0 3px #513554}
+#world{position:relative;isolation:isolate;outline:3px solid #fff2ca;box-shadow:0 0 0 6px #19152d,0 7px 0 3px #49446a,0 15px 70px #08071866}
+#world:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;box-shadow:inset 0 0 36px #16093828,inset 0 0 0 3px #201d3626}
+#map{image-rendering:pixelated;touch-action:none;width:100%;height:auto;cursor:crosshair;outline:none}
+#game #context{position:absolute;left:50%;bottom:3.5%;translate:-50% 0;white-space:nowrap;z-index:2;background:#181527f5;border:2px solid var(--pale);padding:6px 12px;color:#fff3bf;font-size:21px}
+#context b{color:#211528;background:var(--gold);padding:2px 6px;font-weight:400;font-family:T}
+#notification{position:absolute;top:3%;left:50%;translate:-50% 0;background:var(--deep);border:2px solid var(--gold);max-width:90%;padding:8px 18px;font-size:19px;z-index:2;pointer-events:none;text-align:center;animation:up .16s}
+#mission{margin:17px auto 0;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:46px;color:#fffbeb}
+#objective{flex:1;font-size:clamp(18px,1.58vw,24px)}
+#beacons{display:flex;gap:2px;align-items:center}#beacons i{display:flex;filter:grayscale(1);opacity:.37}#beacons .on{opacity:1;filter:none}#beacons span{color:var(--gold);margin-left:7px;font-size:20px}
+#game #navigate,#game .answers button:first-child{background:var(--gold);color:#251f3d;border-color:#fff1c0}
+#game #navigate:hover,#game .answers button:first-child:hover{background:#fff0a3;color:#251f3d}
+#game #navigate{min-width:125px;font-size:20px}
+#help{text-align:center;color:#bbb5df;font-size:16px;margin-top:8px}
+.touch{display:none}
+#veil{position:absolute;inset:0;z-index:5;display:grid;align-items:center;justify-items:center;overflow:hidden;padding:15px;background:#15102e80}
+#panel{background:#211e37;color:#fff8df;border:3px solid #fff0bf;box-shadow:0 0 0 4px #181226,inset 0 0 0 4px #41375a,0 7px 0 3px #18132a88;width:min(100%,710px);padding:21px 24px;max-height:100%;overflow:auto;scrollbar-color:#9187b4 #18162d;scrollbar-width:thin;overscroll-behavior:contain;outline:0}
+#panel.dialogue{align-self:end;margin-bottom:8px;width:min(100%,820px)}
+#veil:has(.dialogue){background:linear-gradient(transparent 40%,#10102199)}
+.pTitle,.pTitle h3,.answers,.slots,.loot,.ending{display:flex;align-items:center;gap:12px}
+.pTitle{justify-content:space-between;margin-bottom:13px}
+#panel .pTitle h3{margin:0;color:var(--gold);font:normal clamp(12px,1.14vw,17px)/1.6 P,monospace;letter-spacing:0}
+#panel .pTitle h3 .pixel{width:33px;height:27px}
+#game .dismiss{padding:0 6px;border:0;box-shadow:none;background:none;line-height:1;font-size:30px}
+#game .dismiss:before,#game .dismiss:after{display:none}
+.pText{font-size:clamp(20px,1.66vw,26px);line-height:1.22;letter-spacing:.005em}
+.pText small{font-size:.84em;color:#cbc6ed}
+.pText b{font-weight:400;color:var(--green)}
+.pText p{line-height:inherit;margin:10px 0}
+#panel .line{line-height:1.3;display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #605784}
+#panel .complete,.prompt{color:var(--green)}
+#panel .answers{flex-wrap:wrap;margin-top:19px;gap:10px}
+#panel .answers button{font-size:clamp(18px,1.5vw,23px)}
+#panel .slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:7px;margin-top:16px}
+#panel .slots span{text-align:center;font-size:.88em;color:var(--light);background:#121126;padding:10px 4px}
+#panel .slots .lit{background:#184e4c;color:#b2fbcc}
+#beat{display:block;background:var(--deep);margin-top:16px;text-align:center;padding:11px}
+#panel .answers .tone{color:var(--tone);border-color:var(--tone);background:#302e4e;flex:1 1 27%;opacity:1}
+#panel .answers .tone:hover:enabled,#panel .answers .pulse{background:var(--tone);color:#181728}
+#panel .puzzle{margin:10px auto;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;width:min(100%,29vh,256px)}
+#panel .puzzle button{aspect-ratio:1;padding:0;box-shadow:none;opacity:1;border:1px solid #68608e;background:#494062;line-height:1;font-size:24px}
+#panel .puzzle button:nth-child(even){background:#342d4e}
+#panel .puzzle button:enabled{color:#fff3a2;background:#217965;border:2px solid #76e3b2}
+#panel .puzzle button:enabled:hover{background:#399679}
+.loot{padding:8px 10px;background:#15132a;margin-bottom:12px}
+#pin{width:54px;background:var(--pale);padding:6px}
+.ending{justify-content:center;margin:14px auto}.ending .pixel{width:44px!important;height:36px!important;animation:drift 2s infinite}.ending .pixel:nth-child(2){animation-delay:-.8s}
+.worldMap{display:grid;grid-template-columns:1.35fr 1fr;gap:15px;margin-bottom:14px;align-items:center}
+#panel.atlas{width:min(100%,830px)}
+.jumpList{display:grid;gap:7px}
+#game .jumpList button{flex-direction:column;align-items:flex-start;text-align:left;gap:2px;font-size:20px;padding:6px 10px}
+#game .jumpList .done{border-color:var(--green)}
+#mini{cursor:pointer;outline:2px solid #9897b4}
+.water{margin-top:15px;text-align:center;background:linear-gradient(#97d7ff 29%,#56bfd2 29% 35%,#287696 35%);padding:10px}
+.water i{display:block;width:8px;height:30px;background:linear-gradient(#ff7163 40%,white 40% 65%,#211e36 65%);margin:7px auto;animation:drift 1.1s infinite}
+.water.splash i{translate:0 14px;animation:none}.water b{color:white;display:block;margin-top:21px}
+@media(min-width:721px) and (max-height:660px){#console{width:min(94vw,calc((100svh - 112px)*1.7778))}#help{display:none}#mission{margin-top:11px;min-height:36px}#game #navigate{font-size:17px;padding:6px 10px}.hud{padding-bottom:10px}#game .hud button{height:33px;padding:5px 8px}#panel{padding:13px 15px}.pText{font-size:18px}#panel .answers button{font-size:16px;padding:6px 8px}.pTitle{margin-bottom:6px}#panel .answers{margin-top:10px}}
+@media(max-width:890px){.hud{gap:6px}#game .hud button{font-size:16px;padding:6px}.hud .pixel{width:19px}#objective{font-size:17px}#mission{gap:9px}#help{font-size:14px}}
+@media(max-width:720px),(pointer:coarse){
+ #game{display:block;min-width:0}#console{min-width:0;width:min(95vw,calc((100svh - 246px)*1.7778));margin:auto;min-width:min(95vw,350px)}
+ .hud{justify-content:center;gap:7px;flex-wrap:wrap;position:relative}
+ #where{width:100%;text-align:center;line-height:1.6;font-size:12px;order:-1}
+ #game .hud button,#game #pause,#game #exitGame,#game #sound{font-size:16px;padding:7px;height:36px}
+ #game .hud .pixel{width:19px;height:17px}
+ #console #veil{position:fixed;inset:0;place-items:center;padding:16px;background:#101021b5}
+ #panel{padding:15px;width:min(100%,550px)}
+ #panel .pText{font-size:20px}#panel .answers button{min-height:40px;padding:7px 10px}#panel .answers{gap:9px}
+ #panel .line{flex-wrap:wrap;gap:1px 5px}
+ #panel.dialogue{align-self:end;margin-bottom:8vh}
+ #game #context{font-size:16px;bottom:2%;padding:5px 8px}
+ #context b{padding:1px 4px}
+ #mission{display:grid;grid-template-columns:1fr auto;gap:4px 6px;margin-top:13px;min-height:66px}
+ #game #beacons .pixel{width:14px;height:14px}#beacons span{font-size:15px}
+ #objective{font-size:17px;line-height:1.1}
+ #game #navigate{grid-column:2;grid-row:1/3;min-width:79px;padding:8px 9px;font-size:17px}
+ #help{font-size:14px;margin-top:5px}
+ .touch{display:grid;grid-template-columns:repeat(3,minmax(45px,64px)) 1fr minmax(70px,96px);grid-template-rows:repeat(2,56px);gap:6px;margin:12px auto 0;max-width:450px}
+ .touch button:first-child{grid-row:2}.touch button:nth-child(2){grid-column:2}.touch button:nth-child(3){grid-column:2;grid-row:2}.touch button:nth-child(4){grid-column:3;grid-row:2}.touch button:last-child{grid-column:5;grid-row:1/3;background:#994b5f!important}
+ #game .touch button{font-size:24px;font-family:P,monospace}
+ #panel .slots{grid-template-columns:repeat(2,1fr)}
+ #notification{font-size:16px;width:max-content}
+}
+@media(max-width:719px) and (orientation:portrait){#console{width:min(94vw,max(310px,calc((100svh - 333px)*.964)))}#console.indoors,#console.fighting{width:94vw}.worldMap{grid-template-columns:1fr;gap:12px}.jumpList{grid-template-columns:1fr 1fr}.jumpList button{font-size:16px!important}#mini{max-width:300px;margin:auto}}
+@media(max-width:460px){#log span:last-child,#game #bag span:last-child{display:none}#game #where{font-size:11px}#panel .pTitle h3{font-size:12px}#panel .pText{font-size:18px}.pTitle{gap:3px}#panel .line small{display:block}#panel .pTitle .pixel{display:none}}
+@media(orientation:landscape) and (max-height:539px){
+ #console{width:min(76vw,calc((100svh - 104px)*1.778));padding-top:6px}
+ #help{display:none}.hud{padding-bottom:9px;gap:4px}#game .hud button,#game #pause,#game #exitGame,#game #sound{height:29px;font-size:14px;padding:4px 6px}#where{width:auto;font-size:9px;order:0}
+ #game .hud button span:last-child:not(.glyph){display:none}
+ .touch{position:fixed;inset:auto 0 12px 0;display:flex;pointer-events:none;max-width:none;padding:0 10px}
+ #game .touch button{pointer-events:auto;font-size:16px;width:44px;height:44px;padding:0}.touch button:last-child{margin-left:auto}
+ #console #veil{position:fixed;inset:0}#mission{display:flex;min-height:35px;margin-top:11px}#objective{font-size:15px}#beacons span{display:none}#game #navigate{padding:6px;font-size:15px}
+}
+
+#world.hasPanel{z-index:12}
+#console.modal .touch,#console.modal #mission{pointer-events:none}
+#console.modal .touch{visibility:hidden}
+#game .hud button[aria-label]{min-width:34px}
+@media(max-width:720px),(pointer:coarse){
+ html{scrollbar-gutter:auto}
+ #console.modal #mission,#console.modal #help{visibility:hidden}
+ #console #veil{z-index:20}
+ #game #where{line-height:1.55}
+}
+#beacons.allDone .pixel{filter:drop-shadow(0 0 4px #ffda7366)}
+@media(min-width:900px) and (hover:hover){
+ #panel.dialogue{padding:14px 21px;width:min(99%,880px);margin-bottom:0}
+ #panel.dialogue .pTitle{margin-bottom:5px}
+ #panel.dialogue .answers{margin-top:11px}
+ #panel.dialogue .pText{font-size:20px}
+}
